@@ -1,0 +1,74 @@
+﻿@model Category
+@{
+    ViewData["Title"] = "Create Category";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <style>
+        body {
+            background-color: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        h1 {
+            color: #4e73df;
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .card-header {
+            background: linear-gradient(90deg, #1cc88a, #17a673);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background-color: #4e73df;
+            border: none;
+            font-weight: 500;
+        }
+
+            .btn-primary:hover {
+                background-color: #224abe;
+            }
+
+        label {
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="card shadow-lg rounded-4 mx-auto" style="max-width: 600px;">
+            <div class="card-header">
+                Create New Category
+            </div>
+            <div class="card-body">
+                <form action="/Categories/Store" method="post">
+                    <input type="hidden" name="Id" value="@Model.Id" />
+                    <div class="mb-3">
+                        <label for="cName" class="form-label">Category Name</label>
+                        <input type="text" name="Name" value="@Model.Name" class="form-control" id="cName" placeholder="Insert Category Name here...">
+                        <span class="text-danger" asp-validation-for="Name"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="cDesc" class="form-label">Description</label>
+                        <textarea name="Description" class="form-control" id="cDesc" placeholder="Insert description here..." rows="3">@Model.Description</textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-center">
+                        <button type="submit" class="btn btn-primary px-4 py-2">Add Category</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
